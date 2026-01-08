@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto - FreshGo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 40px 0;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .detail-gallery {
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+        }
+
+        .detail-info {
+            padding-right: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .detail-badge {
+            background: #e8f5e9;
+            color: var(--primary-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            align-self: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .detail-description {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        #quantity {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-buy {
+            flex-grow: 1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-buy:hover {
+            background: var(--primary-dark);
+        }
+
+        .breadcrumbs {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumbs a {
+            color: var(--primary);
+        }
+
+        @media (max-width: 992px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-info {
+                padding: 0 40px 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <i data-lucide="shopping-basket"></i> FreshGo
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#">Categorías</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="cart-icon">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Inicio</a> / <a href="#">Frutas</a> / <span id="bread-product">Producto</span>
+        </div>
+
+        <div class="detail-container">
+            <div class="detail-gallery" id="prod-icon">
+                🍎
+            </div>
+            <div class="detail-info">
+                <span class="detail-badge">En stock - Entrega en 24h</span>
+                <h1 class="detail-title" id="prod-name">Manzana Gala Premium</h1>
+                <div class="product-rating">⭐⭐⭐⭐⭐ (24 valoraciones)</div>
+                <div class="detail-price" id="prod-price">2,50€ <small>/kg</small></div>
+                <p class="detail-description" id="prod-desc">
+                    Nuestras manzanas Gala premium son seleccionadas a mano directamente de agricultores locales. Son
+                    conocidas por su sabor dulce, textura crujiente y piel fina. Ideales para meriendas, ensaladas o
+                    repostería.
+                </p>
+
+                <div class="detail-actions">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="updateQty(-1)">-</button>
+                        <input type="text" id="quantity" value="1" readonly>
+                        <button class="quantity-btn" onclick="updateQty(1)">+</button>
+                    </div>
+                    <button class="btn-buy" id="add-btn">Añadir al Carrito</button>
+                </div>
+
+                <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <p><strong>Disponibilidad:</strong> Alta</p>
+                    <p><strong>Origen:</strong> Valencia, España</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Simple router logic for the two products
+        const products = {
+            'apple': {
+                name: 'Manzana Gala Premium',
+                price: '2.50€',
+                priceNum: 2.50,
+                unit: '/kg',
+                icon: '🍎',
+                desc: 'Nuestras manzanas Gala premium son seleccionadas a mano directamente de agricultores locales. Son conocidas por su sabor dulce, textura crujiente y piel fina. Ideales para meriendas, ensaladas o repostería.'
+            },
+            'milk': {
+                name: 'Leche Desnatada Brik',
+                price: '1.10€',
+                priceNum: 1.10,
+                unit: '/u',
+                icon: '🥛',
+                desc: 'Leche desnatada de alta calidad, pasteurizada para conservar todas sus propiedades nutricionales. Perfecta para un desayuno equilibrado o para usar en tus recetas favoritas.'
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const pid = urlParams.get('id') || 'apple';
+        const p = products[pid];
+
+        if (p) {
+            document.getElementById('prod-name').innerText = p.name;
+            document.getElementById('prod-price').innerHTML = `${p.price} <small>${p.unit}</small>`;
+            document.getElementById('prod-icon').innerText = p.icon;
+            document.getElementById('prod-desc').innerText = p.desc;
+            document.getElementById('bread-product').innerText = p.name;
+            document.title = `${p.name} - FreshGo`;
+        }
+
+        function updateQty(val) {
+            const input = document.getElementById('quantity');
+            let current = parseInt(input.value);
+            if (current + val >= 1) {
+                input.value = current + val;
+            }
+        }
+
+        document.getElementById('add-btn').addEventListener('click', function () {
+            const qty = document.getElementById('quantity').value;
+            alert(`Añadido: ${qty} unidad(es) de ${p.name}`);
+        });
+    </script>
+</body>
+
+</html>
